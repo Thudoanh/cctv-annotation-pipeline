@@ -1,0 +1,54 @@
+pipeline:
+  state_path: manifests/pipeline_state.json
+  fail_fast: false
+
+storage:
+  manifest_dir: manifests
+  outputs_dir: outputs
+  frames_dir: outputs/frames
+  predictions_dir: outputs/predictions
+  exports_dir: outputs/exports
+  cache_dir: outputs/cache
+  limited_runs_dir: outputs/runs
+  cleanup_cached_clips: true
+
+huggingface:
+  repo_id: nhthau/CCTV-giao-thong-da-nang
+  repo_type: dataset
+  revision: main
+  token_env: HF_TOKEN
+  final_dataset_repo_id: nhthau/annotated-cctv-dataset
+  final_dataset_private: true
+  source_id_strategy: parent_directory
+  video_extensions: [".mp4", ".avi", ".mov", ".mkv"]
+  dataset_version: null
+
+sampling:
+  strategy: uniform
+  interval_seconds: 5
+  min_frames_per_clip: 1
+  max_frames_per_clip: null
+
+classes:
+  - car
+  - motorcycle
+  - bus
+  - truck
+
+yolo:
+  model_name: yolo11n-roboflow-v2
+  model_version: roboflow-v2
+  weights_path: ../area-violation-detection/weights/roboflow_v2_best.pt
+  confidence_threshold: 0.4
+  iou_threshold: 0.45
+  device: cpu
+  image_size: 480
+
+roboflow:
+  workspace: anhthudowb2-gmail-com
+  project: cctv-annotations-aetdz
+  api_key_env: ROBOFLOW_API_KEY
+  upload_split: train
+  batch_name: cctv-preannotations
+  approved_version: null
+  export_format: yolov8

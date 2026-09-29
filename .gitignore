@@ -1,0 +1,40 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Source videos and model artefacts
+videos/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.pt
+*.onnx
+
+# Generated pipeline artefacts
+outputs/*
+!outputs/.gitkeep
+frames/*
+!frames/.gitkeep
+predictions/*
+!predictions/.gitkeep
+exports/*
+!exports/.gitkeep
+roboflow_exports/
+huggingface_exports/
+cache/
+
+# Local manifests (keep directory marker only)
+manifests/*
+!manifests/.gitkeep

@@ -1,0 +1,5 @@
+huggingface:
+  repo_id: your-org/cctv-clips
+  repo_type: dataset
+  token_env: HF_TOKEN
+  final_dataset_repo_id: your-org/cctv-annotations

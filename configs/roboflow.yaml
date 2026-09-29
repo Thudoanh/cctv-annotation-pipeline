@@ -1,0 +1,4 @@
+roboflow:
+  workspace: your-workspace
+  project: cctv-annotations
+  api_key_env: ROBOFLOW_API_KEY
